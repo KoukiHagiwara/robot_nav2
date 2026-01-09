@@ -1,0 +1,14 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# ROS 2 build artifacts (念のため)
+build/
+install/
+log/
+
+# OS generated files
+.DS_Store
+
+# IDE settings (VSCodeなど)
+.vscode/
