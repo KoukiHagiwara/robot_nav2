@@ -9,3 +9,5 @@ $ ros2 launch robot_nav2 simulation.launch.py
 ```
 $ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```
+
+<img width="1679" height="1385" alt="Image" src="https://github.com/user-attachments/assets/dbc3f160-cec4-42c7-836b-efbab7752e40" />

@@ -88,13 +88,21 @@
   <joint name="lidar_joint" type="fixed">
     <parent link="base_link"/>
     <child link="lidar_link"/>
-    <origin xyz="0 0 0.35" rpy="0 0 0"/> </joint>
+    <origin xyz="0 0 0.35" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="lidar_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
 
   <gazebo reference="lidar_link">
     <sensor name="lidar" type="gpu_lidar">
       <always_on>true</always_on>
-      <visualize>true</visualize> <update_rate>10</update_rate>
+      <visualize>true</visualize> 
+      <update_rate>10</update_rate>
       <topic>scan</topic>
+      <frame_id>lidar_link</frame_id>
+      <ignition_frame_id>lidar_link</ignition_frame_id>
       <ray>
         <scan>
           <horizontal>
