@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="my_robot" xmlns:xacro="http://ros.org/wiki/xacro">
-
+  
   <xacro:property name="wheel_separation" value="0.36"/> <xacro:property name="wheel_radius" value="0.04"/>     <link name="base_link">
     <visual>
       <geometry>
@@ -88,7 +88,7 @@
   <joint name="lidar_joint" type="fixed">
     <parent link="base_link"/>
     <child link="lidar_link"/>
-    <origin xyz="0 0 0.25" rpy="0 0 0"/> </joint>
+    <origin xyz="0 0 0.35" rpy="0 0 0"/> </joint>
 
   <gazebo reference="lidar_link">
     <sensor name="lidar" type="gpu_lidar">
@@ -128,6 +128,48 @@
     
     <plugin filename="libignition-gazebo-sensors-system.so" name="ignition::gazebo::systems::Sensors">
       <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Moving Forward-->
+    <plugin filename="libignition-gazebo-triggered-publisher-system.so"
+            name="ignition::gazebo::systems::TriggeredPublisher">
+        <input type="ignition.msgs.Int32" topic="/keyboard/keypress">
+            <match field="data">16777235</match>
+        </input>
+        <output type="ignition.msgs.Twist" topic="/cmd_vel">
+            linear: {x: 0.2}, angular: {z: 0.0}
+        </output>
+    </plugin>
+    <!-- Moving Backward-->
+    <plugin filename="libignition-gazebo-triggered-publisher-system.so"
+            name="ignition::gazebo::systems::TriggeredPublisher">
+        <input type="ignition.msgs.Int32" topic="/keyboard/keypress">
+            <match field="data">16777237</match>
+        </input>
+        <output type="ignition.msgs.Twist" topic="/cmd_vel">
+            linear: {x: -0.2}, angular: {z: 0.0}
+        </output>
+    </plugin>
+
+    <!-- Turning Right-->
+    <plugin filename="libignition-gazebo-triggered-publisher-system.so"
+            name="ignition::gazebo::systems::TriggeredPublisher">
+        <input type="ignition.msgs.Int32" topic="/keyboard/keypress">
+            <match field="data">16777236</match>
+        </input>
+        <output type="ignition.msgs.Twist" topic="/cmd_vel">
+            linear: {x: 0.0}, angular: {z: -0.5}
+        </output>
+    </plugin>
+    <!-- Turning Left-->
+    <plugin filename="libignition-gazebo-triggered-publisher-system.so"
+            name="ignition::gazebo::systems::TriggeredPublisher">
+        <input type="ignition.msgs.Int32" topic="/keyboard/keypress">
+            <match field="data">16777234</match>
+        </input>
+        <output type="ignition.msgs.Twist" topic="/cmd_vel">
+            linear: {x: 0.0}, angular: {z: 0.5}
+        </output>
     </plugin>
   </gazebo>
 
